@@ -45,7 +45,7 @@ def extract(kind):
         with ZipFile(BytesIO(data)) as archive:
             matches = {}
             for member in archive.infolist():
-                if Path(member.filename).suffix.lower() != ".pdf" or member.file_size > limit:
+                if Path(member.filename).suffix.lower() != ".pdf" or member.file_size > min(limit, 25 * 1024 * 1024):
                     continue
                 code = paper_code(member.filename)
                 if code:
